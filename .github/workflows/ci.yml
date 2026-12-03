@@ -44,3 +44,17 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - name: Test with coverage
         run: python -m pytest --basetemp="$RUNNER_TEMP/pytest-ci" --cov=app --cov-branch --cov-report=term-missing tests/
+
+  deploy:
+    name: deploy
+    needs: test
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Simulate deployment
+        run: |
+          echo '🚀 Начинаю учебный деплой...'
+          git archive --format=zip --output="$RUNNER_TEMP/calculator.zip" HEAD
+          test -s "$RUNNER_TEMP/calculator.zip"
+          echo '✅ Артефакт собран; публикация на сервер имитируется.'
