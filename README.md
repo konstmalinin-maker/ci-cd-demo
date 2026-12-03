@@ -1,2 +1,3 @@
-# ci-cd-demo
-Software Engineering 12: GitHub Actions CI and CD
+# CI/CD Demo · Практическая работа №12
+
+Учебное Python-приложение: сложение и деление с явной обработкой деления на ноль.

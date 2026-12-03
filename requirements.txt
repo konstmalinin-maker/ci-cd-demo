@@ -1,0 +1,5 @@
+# The legacy Python 3.9 matrix cell cannot run pytest 9.
+pytest==8.4.2; python_version == "3.9"
+pytest==9.0.3; python_version >= "3.10"
+pytest-cov==6.3.0
+ruff==0.11.13
